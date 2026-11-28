@@ -47,7 +47,7 @@ export const jobs: Job[] = [
     slug: "sbi-trade-finance-deo-bst",
     title: "SBI Trade Finance Centres — Data Entry & Branch Support",
     company: "State Bank of India · Outsourced resources (off roll) · Global Trade Finance Centres (GTFCs)",
-    poster: "new-current-opening-3",
+    poster: "new-current-opening-3-v2",
     location: "Hyderabad (50 posts) & Kolkata (50 posts)",
     salary: "DEO ₹25,000 gross · BST ₹30,000 gross CTC per month",
     qualification: "DEO: any graduate, good computer & English typing, 1 yr trade finance experience · BST: good communication, local language",
