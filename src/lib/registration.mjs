@@ -85,6 +85,8 @@ export function validateCandidate(data, districts, today = new Date()) {
     errors.city = "Enter your city / state (up to 100 characters).";
   if ((data.appliedFor ?? "").length > 100)
     errors.appliedFor = "Select a job opening, or leave it blank.";
+  if (data.appliedFor && (!data.post?.trim() || data.post.length > 100))
+    errors.post = "Select the post you are applying for.";
   if (
     data.alternativeMobile?.trim() &&
     !isValidMobile(data.alternativeMobile, country)

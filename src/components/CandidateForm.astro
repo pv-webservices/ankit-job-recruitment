@@ -23,6 +23,7 @@ const fields: Field[] = [
   { name: 'age', label: 'Age on today', type: 'text', placeholder: 'Calculated from DOB', readonly: true },
   { name: 'gender', label: 'Gender', type: 'select', options: genders, placeholder: 'Select gender' },
   { name: 'appliedFor', label: 'Job opening applying for', type: 'select', options: jobTitles, placeholder: 'General registration (any suitable job)', optional: true, wide: true },
+  { name: 'post', label: 'Post applying for', type: 'select', options: [], placeholder: 'Select a job opening first', wide: true },
   { name: 'country', label: 'Country', type: 'select', options: countries, value: DEFAULT_COUNTRY, placeholder: 'Select country', autocomplete: 'country-name' },
   { name: 'state', label: 'State / UT', type: 'select', options: Object.keys(districts).sort(), placeholder: 'Select state / UT' },
   { name: 'district', label: 'District', type: 'select', options: [], placeholder: 'Select state first' },
@@ -33,7 +34,7 @@ const fields: Field[] = [
 const groups = [
   { title: 'Personal information', names: ['name', 'fatherName', 'motherName', 'gender', 'dob', 'age'] },
   { title: 'Contact information', names: ['mobile', 'alternativeMobile', 'email'] },
-  { title: 'Education & location', names: ['appliedFor', 'qualification', 'country', 'state', 'district', 'city'] },
+  { title: 'Education & location', names: ['appliedFor', 'post', 'qualification', 'country', 'state', 'district', 'city'] },
   { title: 'Resume', names: ['resume'] },
 ];
 const byName = (name: string): Field => fields.find((field) => field.name === name)!;

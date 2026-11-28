@@ -22,8 +22,8 @@ var FORMS = {
   candidate: {
     sheet: 'Candidates',
     folder: 'Candidate Resumes',
-    fields: ['name', 'fatherName', 'motherName', 'gender', 'dob', 'age', 'mobile', 'alternativeMobile', 'email', 'qualification', 'appliedFor', 'country', 'state', 'district', 'city'],
-    headers: ['Full name', 'Father name', 'Mother name', 'Gender', 'Date of birth', 'Age', 'Mobile', 'Alternative mobile', 'Email', 'Qualification', 'Applied for', 'Country', 'State', 'District', 'City (outside India)'],
+    fields: ['name', 'fatherName', 'motherName', 'gender', 'dob', 'age', 'mobile', 'alternativeMobile', 'email', 'qualification', 'appliedFor', 'post', 'country', 'state', 'district', 'city'],
+    headers: ['Full name', 'Father name', 'Mother name', 'Gender', 'Date of birth', 'Age', 'Mobile', 'Alternative mobile', 'Email', 'Qualification', 'Applied for', 'Post applied for', 'Country', 'State', 'District', 'City (outside India)'],
     required: ['name', 'fatherName', 'motherName', 'gender', 'dob', 'mobile', 'email', 'qualification', 'country'],
     // India needs state + district; every other country needs a city.
     requiredByCountry: function (data) { return clean(data.country) === 'India' ? ['state', 'district'] : ['city']; },
@@ -102,8 +102,25 @@ function getSheet(form) {
     sheet.appendRow(['Submitted at', 'Reference'].concat(form.headers, [form.fileLabel]));
     sheet.getRange(1, 1, 1, sheet.getLastColumn()).setFontWeight('bold').setBackground('#061b4c').setFontColor('#ffc928');
     sheet.setFrozenRows(1);
+  } else {
+    addMissingColumns(sheet, form);
   }
   return sheet;
+}
+
+// Sheets created before a field was added (e.g. "Post applied for") get the new
+// column inserted next to the header it follows, so older rows stay aligned.
+function addMissingColumns(sheet, form) {
+  var expected = ['Submitted at', 'Reference'].concat(form.headers, [form.fileLabel]);
+  var current = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  for (var i = 1; i < expected.length; i++) {
+    if (current.indexOf(expected[i]) !== -1) continue;
+    var after = current.indexOf(expected[i - 1]);
+    if (after === -1) continue;
+    sheet.insertColumnAfter(after + 1);
+    sheet.getRange(1, after + 2).setValue(expected[i]);
+    current.splice(after + 1, 0, expected[i]);
+  }
 }
 
 function getFolder(name) {

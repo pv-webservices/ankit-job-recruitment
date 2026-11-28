@@ -122,3 +122,22 @@ test("country must come from the list and India still needs state and district",
   assert.ok(india.district);
   assert.equal(india.city, undefined);
 });
+
+test("post is required only when a job opening is selected", () => {
+  const districts = { "West Bengal": ["Kolkata"] };
+  const today = new Date(2026, 10, 10);
+  const base = {
+    name: "Sample Candidate", fatherName: "Sample Father", motherName: "Sample Mother",
+    mobile: "8348623389", email: "sample@example.com", qualification: "Graduate",
+    dob: "2000-11-10", gender: "Prefer not to say", country: "India",
+    state: "West Bengal", district: "Kolkata", consent: true,
+  };
+  assert.equal(validateCandidate(base, districts, today).post, undefined);
+  const opening = { ...base, appliedFor: "Airport Security Guard — Hyderabad & Vizag Airports" };
+  assert.ok(validateCandidate(opening, districts, today).post);
+  assert.ok(validateCandidate({ ...opening, post: "   " }, districts, today).post);
+  assert.equal(
+    validateCandidate({ ...opening, post: "Airport Security Guard — Vizag Airport" }, districts, today).post,
+    undefined,
+  );
+});

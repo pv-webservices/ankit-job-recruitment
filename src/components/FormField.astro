@@ -7,7 +7,7 @@ const controlId = `${id}-${field.name}`;
 const maxLength = field.type === 'tel' ? 20 : field.type === 'email' ? 254 : field.type === 'textarea' ? 1000 : 100;
 const describedBy = `${controlId}-error`;
 // Hidden fields (e.g. City when India is selected) are also disabled so they are left out of the submission.
-const disabled = field.hidden || field.name === 'district';
+const disabled = field.hidden || field.name === 'district' || field.name === 'post';
 ---
 <div class:list={['form-field', `field-${field.name}`, { 'field-wide': field.wide }]} hidden={field.hidden}>
   <label for={controlId}>{field.label}{!field.optional && !field.readonly && <span class="req" aria-hidden="true"> *</span>}{field.optional && <small> (optional)</small>}</label>

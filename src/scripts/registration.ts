@@ -59,6 +59,23 @@ document
     const job = jobs.find((j) => j.slug === jobSlug);
     if (job) field("appliedFor").value = job.title;
 
+    // "Post applying for" lists the posts of the chosen opening; it stays
+    // disabled (and out of the submission) for a general registration.
+    const post = field("post") as HTMLSelectElement;
+    const postPlaceholder = post.options[0]?.text ?? "";
+    function updatePosts() {
+      const opening = jobs.find((j) => j.title === field("appliedFor").value);
+      const posts = opening?.posts ?? [];
+      post.replaceChildren(
+        new Option(opening ? "Select post" : postPlaceholder, ""),
+        ...posts.map((name) => new Option(name, name)),
+      );
+      if (posts.length === 1) post.value = posts[0];
+      post.disabled = !opening;
+    }
+    field("appliedFor").addEventListener("change", updatePosts);
+    updatePosts();
+
     function validate() {
       updateDate();
       const data = Object.fromEntries(new FormData(form));
@@ -105,6 +122,7 @@ document
         district.replaceChildren(new Option("Select state first", ""));
         district.disabled = true;
         updateCountry();
+        updatePosts();
         updateDate();
       }
       validating = false;
