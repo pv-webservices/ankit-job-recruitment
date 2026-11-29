@@ -69,6 +69,19 @@ export const jobs: Job[] = [
     highlights: ["PF & ESI", "30 days annual leave", "Weekly off", "Gratuity", "Free bachelor accommodation", "8-hour duty"],
     posts: ["Airport Security Guard — Hyderabad Airport", "Airport Security Guard — Vizag Airport"],
   },
+  {
+    slug: "railway-escort-guard",
+    title: "Escort Guard — Indian Railway (Urgent)",
+    company: "Indian Railway · Under agency payroll · Joining tomorrow · Candidates from anywhere in India",
+    poster: "new-current-opening-5",
+    location: "Vijayawada (AP) 10 posts, Vizag (AP) 10 posts & Barbil (Odisha) 10 posts",
+    salary: "₹20,000 CTC + free accommodation",
+    qualification: "Minimum 10th pass · Good Hindi speaking",
+    age: "Maximum 40 years · Male candidates only",
+    department: "Railway Security",
+    highlights: ["30 posts", "Free accommodation", "Joining tomorrow", "Docs: Aadhaar, 10th certificate, photo, bank passbook"],
+    posts: ["Escort Guard — Vijayawada (AP)", "Escort Guard — Vizag (AP)", "Escort Guard — Barbil (Odisha)"],
+  },
 ];
 
 export const jobTitles = jobs.map((job) => job.title);
